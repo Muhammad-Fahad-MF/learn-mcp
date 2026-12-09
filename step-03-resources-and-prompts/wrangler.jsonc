@@ -1,0 +1,19 @@
+{
+  "name": "learn-mcp-step-03",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-08",
+  "compatibility_flags": [],
+  "observability": {
+    "enabled": true
+  },
+  "kv_namespaces": [
+    {
+      "binding": "NOTES",
+      // TODO: create a dedicated KV namespace `learn-mcp-step-03-notes` (do not reuse step-02's),
+      // then paste its production and preview IDs here:
+      //   wrangler kv:namespace create "learn-mcp-step-03-notes"
+      "id": "c78c03eff0ac4489becc00215bb98146",
+      "preview_id": "b30c8fa1974246a59d798c097a1ff10d"
+    }
+  ]
+}
