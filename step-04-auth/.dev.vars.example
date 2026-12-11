@@ -1,0 +1,4 @@
+# Local development secrets and URL — copy to .dev.vars (git-ignored).
+# Generate a secret with: node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+BETTER_AUTH_SECRET=replace-me-with-at-least-32-random-characters
+BETTER_AUTH_URL=http://localhost:8787

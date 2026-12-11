@@ -1,0 +1,31 @@
+{
+  "name": "learn-mcp-step-04",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-10",
+  "compatibility_flags": [],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-04.imperial-king.workers.dev"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "NOTES",
+      // This step has its own namespace, created for it (not step-03's):
+      //   wrangler kv namespace create "learn-mcp-step-04-notes"
+      "id": "c1c00630e197425ea5eae5a04d35ed5b",
+      "preview_id": "e5ff898c4e6746648e8c4c65a754c570"
+    }
+  ],
+  "d1_databases": [
+    {
+      // Auth data only (users, sessions, OAuth clients/tokens, companies,
+      // members, invitations). Business data stays in KV until step 5's Neon.
+      "binding": "DB",
+      "database_name": "learn-mcp-step-04-auth",
+      "database_id": "dc9c4a42-404b-4c5f-b7a2-2a22f53212cd",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
