@@ -1,0 +1,121 @@
+{
+  "description": "Fixed Step 08 retrieval question set: 12 sales policy questions (6 per company: 5 answerable with expected document + line, 1 off-topic expecting abstain) plus 6 product catalog questions (3 meaning + 3 SKU-code questions for semantic vs. hybrid comparison).",
+  "policyQuestions": [
+    {
+      "id": "qa-01",
+      "company": "company-a",
+      "question": "Can I give a 15% discount to a new customer on their first purchase order?",
+      "expected": { "documentId": "discounts.md", "line": 4 }
+    },
+    {
+      "id": "qa-02",
+      "company": "company-a",
+      "question": "Can a buyer combine a promotional code with our bulk volume discount on one invoice?",
+      "expected": { "documentId": "discounts.md", "line": 6 }
+    },
+    {
+      "id": "qa-03",
+      "company": "company-a",
+      "question": "What is our returns rule and restocking fee for opened items?",
+      "expected": { "documentId": "returns.md", "line": 4 }
+    },
+    {
+      "id": "qa-04",
+      "company": "company-a",
+      "question": "Can a customer return opened thermal label rolls or receipt paper?",
+      "expected": { "documentId": "returns.md", "line": 6 }
+    },
+    {
+      "id": "qa-05",
+      "company": "company-a",
+      "question": "What happens when a wholesale account has an invoice more than 15 days past due?",
+      "expected": { "documentId": "credit-terms.md", "line": 5 }
+    },
+    {
+      "id": "qa-06",
+      "company": "company-a",
+      "question": "What is our employee parental leave and annual vacation accrual policy?",
+      "expected": "abstain"
+    },
+    {
+      "id": "qb-01",
+      "company": "company-b",
+      "question": "How much introductory discount can a new customer get on their first PO?",
+      "expected": { "documentId": "discounts.md", "line": 4 }
+    },
+    {
+      "id": "qb-02",
+      "company": "company-b",
+      "question": "What discount can we offer on end-of-life warehouse hardware during clearance?",
+      "expected": { "documentId": "discounts.md", "line": 7 }
+    },
+    {
+      "id": "qb-03",
+      "company": "company-b",
+      "question": "What is our restocking fee for opened items returned within three weeks?",
+      "expected": { "documentId": "returns.md", "line": 4 }
+    },
+    {
+      "id": "qb-04",
+      "company": "company-b",
+      "question": "How long do we cover advance replacement for faulty hardware damaged in transit?",
+      "expected": { "documentId": "returns.md", "line": 5 }
+    },
+    {
+      "id": "qb-05",
+      "company": "company-b",
+      "question": "What rebate do enterprise accounts earn for settling a Net 60 invoice early?",
+      "expected": { "documentId": "credit-terms.md", "line": 6 }
+    },
+    {
+      "id": "qb-06",
+      "company": "company-b",
+      "question": "Can staff expense airport parking and hotel meals during business trips?",
+      "expected": "abstain"
+    }
+  ],
+  "productQuestions": [
+    {
+      "id": "pm-01",
+      "kind": "meaning",
+      "company": "company-a",
+      "search": "something for keeping vaccines cold during transport",
+      "expectedProductId": "PROD-09"
+    },
+    {
+      "id": "pm-02",
+      "kind": "meaning",
+      "company": "company-a",
+      "search": "printing shipping labels without ink cartridges",
+      "expectedProductId": "PROD-02"
+    },
+    {
+      "id": "pm-03",
+      "kind": "meaning",
+      "company": "company-b",
+      "search": "rapid cycle counting of tagged pallets without line of sight",
+      "expectedProductId": "PROD-12"
+    },
+    {
+      "id": "pc-01",
+      "kind": "code",
+      "company": "company-a",
+      "search": "PROD-01",
+      "expectedProductId": "PROD-01"
+    },
+    {
+      "id": "pc-02",
+      "kind": "code",
+      "company": "company-a",
+      "search": "PROD-09",
+      "expectedProductId": "PROD-09"
+    },
+    {
+      "id": "pc-03",
+      "kind": "code",
+      "company": "company-b",
+      "search": "PROD-12",
+      "expectedProductId": "PROD-12"
+    }
+  ]
+}
