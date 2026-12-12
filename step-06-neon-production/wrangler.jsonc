@@ -1,0 +1,34 @@
+{
+  "name": "learn-mcp-step-06",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-12",
+  "compatibility_flags": [],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-06.imperial-king.workers.dev"
+  },
+  "d1_databases": [
+    {
+      // Auth data only (users, sessions, OAuth clients/tokens, companies,
+      // members, invitations). Business data lives in Neon Postgres behind Hyperdrive.
+      "binding": "DB",
+      "database_name": "learn-mcp-step-06-auth",
+      "database_id": "bd99254f-ddcd-47c2-bfe0-4718de30eb20",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "hyperdrive": [
+    {
+      // Pooled connection to the Neon `step-06` production branch as the least-privilege
+      // `stockroom_connector` role (NOBYPASSRLS). Query caching MUST be off
+      // (--caching-disabled=true) because Hyperdrive caches by SQL text and does not
+      // key on transaction-local `app.tenant_id`.
+      // For `npm run dev`, set CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE
+      // in `.env` (git-ignored) pointing to your Neon dev branch as `stockroom_connector`.
+      "binding": "HYPERDRIVE",
+      "id": "10dd311cdd874b548ca187c06d4a562d"
+    }
+  ]
+}
