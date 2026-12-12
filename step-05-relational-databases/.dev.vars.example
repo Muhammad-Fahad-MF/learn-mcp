@@ -1,0 +1,8 @@
+# Local development secrets and URL — copy to .dev.vars (git-ignored).
+# Generate a secret with: node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+BETTER_AUTH_SECRET=replace-me-with-at-least-32-random-characters
+BETTER_AUTH_URL=http://localhost:8787
+# Neon dev branch pooled connection string (never commit real credentials):
+DATABASE_URL=postgresql://user:password@ep-example-pooler.region.aws.neon.tech/neondb?sslmode=require
+# Local PostgreSQL 18.4 URL for automated tests (Vitest creates and drops a disposable test DB per run):
+TEST_DATABASE_URL=postgresql://postgres:password@localhost:5432/postgres

@@ -1,0 +1,22 @@
+{
+  "name": "learn-mcp-step-05",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-11",
+  "compatibility_flags": [],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-05.imperial-king.workers.dev"
+  },
+  "d1_databases": [
+    {
+      // Auth data only (users, sessions, OAuth clients/tokens, companies,
+      // members, invitations). Business data moves to Neon Postgres in step 5.
+      "binding": "DB",
+      "database_name": "learn-mcp-step-05-auth",
+      "database_id": "4fcef1ad-2c26-40a6-bde6-29abeb9ce277",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
