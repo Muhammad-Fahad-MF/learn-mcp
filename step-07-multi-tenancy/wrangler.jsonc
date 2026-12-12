@@ -1,0 +1,47 @@
+{
+  "name": "learn-mcp-step-07",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-12",
+  "compatibility_flags": [],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-07.imperial-king.workers.dev"
+  },
+  "d1_databases": [
+    {
+      // Auth + tenant routing metadata only (users, sessions, OAuth clients/tokens,
+      // companies, members, invitations, SSO providers, tenants tier/binding map).
+      // Replace database_id with the ID returned by `wrangler d1 create learn-mcp-step-07-auth`.
+      "binding": "DB",
+      "database_name": "learn-mcp-step-07-auth",
+      "database_id": "1d5b5e1e-eb33-461e-871e-1bf57fb80ec8",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      // Per-company settings cache under tenant-scoped keys (`org:<orgId>:settings`).
+      // Replace id with the ID returned by `wrangler kv namespace create learn-mcp-step-07-settings`.
+      "binding": "SETTINGS_KV",
+      "id": "53a1de2a3f5d4fe1ab0ae56a1fb1dd7d"
+    }
+  ],
+  "hyperdrive": [
+    {
+      // Shared-tier Neon database (`neondb` on `step-07` branch) as `stockroom_connector` (NOBYPASSRLS).
+      // Query caching MUST be disabled (--caching-disabled=true).
+      // Replace id with the ID returned by `wrangler hyperdrive create learn-mcp-step-07-shared ...`.
+      "binding": "HYPERDRIVE",
+      "id": "a8e66e74ca1e4629908e8b394133df83"
+    },
+    {
+      // Dedicated enterprise-tier Neon database (`stockroom_enterprise` on `step-07` branch)
+      // as `stockroom_connector` (NOBYPASSRLS). Query caching MUST be disabled (--caching-disabled=true).
+      // Replace id with the ID returned by `wrangler hyperdrive create learn-mcp-step-07-enterprise ...`.
+      "binding": "HYPERDRIVE_ENTERPRISE",
+      "id": "e6538a966f474f76a345e1d6937c8c99"
+    }
+  ]
+}

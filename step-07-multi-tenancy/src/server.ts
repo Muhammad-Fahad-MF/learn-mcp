@@ -1,0 +1,30 @@
+import { McpServer, type AuthInfo } from "@modelcontextprotocol/server";
+import { registerCompanyTools } from "./auth/tools";
+import { registerCompanyPrompts } from "./company/prompts";
+import { registerCompanyResources } from "./company/resources";
+import { registerSalesTools } from "./sales/tools";
+import type { TenantContext } from "./tenant/index";
+
+/**
+ * Build a fresh MCP server for one request.
+ *
+ * `createMcpHandler((ctx) => buildServer(ctx.authInfo))` calls this factory once
+ * per HTTP request. `createProtectedMcpHandler` validates the Bearer JWT and
+ * resolves ONE `TenantContext` ({ orgId, userId, role, tier, dbBinding, requestId })
+ * from D1 before calling the MCP handler.
+ *
+ * Every tool, resource, and prompt receives that single verified `tenant`
+ * closure — never taking `orgId` or `userId` from tool input and never inspecting
+ * `tenant.tier` inside tool logic.
+ */
+export function buildServer(authInfo?: AuthInfo): McpServer {
+  const server = new McpServer({ name: "learn-mcp-step-07-imperial-king42", version: "0.1.0" });
+  const tenant = (authInfo?.extra?.tenant as TenantContext | undefined) ?? null;
+
+  registerCompanyTools(server, tenant);
+  registerSalesTools(server, tenant);
+  registerCompanyResources(server, tenant);
+  registerCompanyPrompts(server, tenant);
+
+  return server;
+}
