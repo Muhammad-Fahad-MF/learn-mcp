@@ -1,0 +1,52 @@
+{
+  "name": "learn-mcp-step-09",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-12",
+  "compatibility_flags": [],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-09.imperial-king.workers.dev"
+  },
+  "ai": {
+    // Workers AI binding for `@cf/baai/bge-m3` (1,024-dim embeddings).
+    // Disabled in Vitest via `remoteBindings: false` + `EMBEDDING_PROVIDER=test`.
+    "binding": "AI"
+  },
+  "d1_databases": [
+    {
+      // Auth + tenant routing metadata only (users, sessions, OAuth clients/tokens,
+      // companies, members, invitations, SSO providers, tenants tier/binding map).
+      // Replace database_id with the ID returned by `wrangler d1 create learn-mcp-step-09-auth`.
+      "binding": "DB",
+      "database_name": "learn-mcp-step-09-auth",
+      "database_id": "308796dc-392d-4566-935d-183f30920e34",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      // Per-company settings cache under tenant-scoped keys (`org:<orgId>:settings`).
+      // Replace id with the ID returned by `wrangler kv namespace create learn-mcp-step-09-settings`.
+      "binding": "SETTINGS_KV",
+      "id": "0ab6c7841a9548f38ebb237618c1f62b"
+    }
+  ],
+  "hyperdrive": [
+    {
+      // Shared-tier Neon database (`neondb` on `step-09` branch) as `stockroom_connector` (NOBYPASSRLS).
+      // Query caching MUST be disabled (--caching-disabled=true).
+      // Replace id with the ID returned by `wrangler hyperdrive create learn-mcp-step-09-shared ...`.
+      "binding": "HYPERDRIVE",
+      "id": "e36a7b8f74bd406293de9f4941fd1978"
+    },
+    {
+      // Dedicated enterprise-tier Neon database (`stockroom_enterprise` on `step-09` branch)
+      // as `stockroom_connector` (NOBYPASSRLS). Query caching MUST be disabled (--caching-disabled=true).
+      // Replace id with the ID returned by `wrangler hyperdrive create learn-mcp-step-09-enterprise ...`.
+      "binding": "HYPERDRIVE_ENTERPRISE",
+      "id": "f84a6340af8e4d1fb991154835bb21cc"
+    }
+  ]
+}
