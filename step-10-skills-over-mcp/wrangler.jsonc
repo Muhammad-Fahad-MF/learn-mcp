@@ -1,0 +1,52 @@
+{
+  "name": "learn-mcp-step-10",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-13",
+  "compatibility_flags": [],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-10.imperial-king.workers.dev"
+  },
+  "ai": {
+    // Workers AI binding for `@cf/baai/bge-m3` (1,024-dim embeddings).
+    // Disabled in Vitest via `remoteBindings: false` + `EMBEDDING_PROVIDER=test`.
+    "binding": "AI"
+  },
+  "d1_databases": [
+    {
+      // Auth + tenant routing metadata only (users, sessions, OAuth clients/tokens,
+      // companies, members, invitations, SSO providers, tenants tier/binding map).
+      // Replace database_id with the ID returned by `wrangler d1 create learn-mcp-step-10-auth`.
+      "binding": "DB",
+      "database_name": "learn-mcp-step-10-auth",
+      "database_id": "4f987653-73bb-4272-bbef-a1ba770164f2",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      // Per-company settings and playbook cache under tenant-scoped keys (`org:<orgId>:settings`, `org:<orgId>:playbook`).
+      // Replace id with the ID returned by `wrangler kv namespace create learn-mcp-step-10-settings`.
+      "binding": "SETTINGS_KV",
+      "id": "93409e21d46f4bf294841e85fd0f29be"
+    }
+  ],
+  "hyperdrive": [
+    {
+      // Shared-tier Neon database (`neondb` on `step-10` branch) as `stockroom_connector` (NOBYPASSRLS).
+      // Query caching MUST be disabled (--caching-disabled=true).
+      // Replace id with the ID returned by `wrangler hyperdrive create learn-mcp-step-10-shared ...`.
+      "binding": "HYPERDRIVE",
+      "id": "4c256af16d16488c837804b4aad1adc1"
+    },
+    {
+      // Dedicated enterprise-tier Neon database (`stockroom_enterprise` on `step-10` branch)
+      // as `stockroom_connector` (NOBYPASSRLS). Query caching MUST be disabled (--caching-disabled=true).
+      // Replace id with the ID returned by `wrangler hyperdrive create learn-mcp-step-10-enterprise ...`.
+      "binding": "HYPERDRIVE_ENTERPRISE",
+      "id": "b5d0f630e84c46858909cf16a30ef775"
+    }
+  ]
+}

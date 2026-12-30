@@ -1,0 +1,55 @@
+{
+  "name": "learn-mcp-step-10",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:widgets": "tsx scripts/build-widgets.ts",
+    "build:skills": "tsx scripts/build-skills.ts",
+    "build:assets": "tsx scripts/build-widgets.ts && tsx scripts/build-skills.ts",
+    "dev": "tsx scripts/build-widgets.ts && tsx scripts/build-skills.ts && wrangler dev",
+    "deploy": "tsx scripts/build-widgets.ts && tsx scripts/build-skills.ts && wrangler deploy",
+    "typecheck": "tsx scripts/build-widgets.ts && tsx scripts/build-skills.ts && wrangler types && tsc --noEmit && tsc -p widgets/tsconfig.json --noEmit",
+    "test": "tsx scripts/build-widgets.ts && tsx scripts/build-skills.ts && vitest run",
+    "db:migrate": "tsx db/migrate.ts",
+    "db:migrate:all": "tsx db/migrate-all.ts",
+    "db:seed": "tsx db/seed-org.ts",
+    "db:set-connector-password": "tsx db/set-connector-password.ts",
+    "embed": "tsx db/embed.ts",
+    "eval:retrieval": "tsx evals/run-retrieval-eval.ts",
+    "db:explain": "tsx db/explain-vector.ts"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "^1.7.30",
+    "@better-auth/mcp": "^1.7.30",
+    "@better-auth/sso": "^1.7.30",
+    "@better-auth/utils": "^0.5.2",
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/core": "^2.4.0",
+    "@modelcontextprotocol/ext-apps": "^2.1.0",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "agents": "^0.35.0",
+    "better-auth": "^1.7.30",
+    "pg": "^8.23.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.3",
+    "@cloudflare/workers-types": "^5.20261208.1",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.0",
+    "vitest": "^5.1.0",
+    "wrangler": "^4.171.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261201.1": true
+  }
+}
