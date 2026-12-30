@@ -4,7 +4,8 @@ dist/
 coverage/
 *.log
 
-# Cloudflare Wrangler local state
+# Cloudflare CLI (cf) build output and generated types, and local runtime state
+.cloudflare/
 .wrangler/
 
 # Secrets: never commit these (your fork is public)
@@ -18,5 +19,9 @@ coverage/
 # OS and editor clutter
 .DS_Store
 
-# VS Code Settings
-.vscode/
+# Hyperdrive request with a database password (docs/cloudflare-cli-with-your-agent.md)
+hyperdrive.json
+
+# Python caches from the bootcamp skills
+__pycache__/
+*.pyc
